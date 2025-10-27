@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roberto Hotel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif
+        }
+
+        #head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: gray;
+            padding: 10px 30px
+        }
+
+        .logo img {
+            width: 150px;
+            height: 40px
+        }
+
+        .btn button,
+        .btn2 button {
+            padding: 10px 22px;
+            font-size: 16px;
+            background: gray;
+            color: black;
+            border: 2px solid black;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            overflow: hidden
+        }
+
+        .btn2 button {
+            background: skyblue
+        }
+
+        .btn button::before,
+        .btn2 button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 0;
+            width: 100%;
+            z-index: -1;
+            transition: height .4s ease
+        }
+
+        .btn button::before {
+            background: burlywood
+        }
+
+        .btn2 button::before {
+            background: blue
+        }
+
+        .btn button:hover::before,
+        .btn2 button:hover::before {
+            height: 100%
+        }
+
+        #icon {
+            display: flex;
+            gap: 20px;
+            font-size: 20px;
+            align-items: center
+        }
+
+        #icon i {
+            transition: .3s;
+            color: black;
+            cursor: pointer
+        }
+
+        #icon i:hover {
+            color: goldenrod
+        }
+
+        #main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #ddd
+        }
+
+        .logo2 img {
+            width: 150px
+        }
+
+        .hd2 ul {
+            display: flex;
+            list-style: none;
+            gap: 25px
+        }
+
+        .hd2 ul li {
+            position: relative;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: .3s
+        }
+
+        .hd2 ul li::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: black;
+            transition: .4s
+        }
+
+        .hd2 ul li:hover::after {
+            width: 100%
+        }
+
+        .hd2 ul li:hover {
+            color: navy
+        }
+
+        #main2 {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 50px;
+            background: rgb(58, 85, 126);
+            font-size: 13px;
+            color: white
+        }
+
+        .right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap
+        }
+
+        .right i {
+            margin-right: 5px;
+            color: cadetblue
+        }
+
+        .left {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: .3s
+        }
+
+        .icon:hover {
+            color: cadetblue
+        }
+
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background: url(18.jpg) center/cover fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, .7);
+            z-index: 0
+        }
+
+        .hero h6,
+        .hero h1,
+        .hero button {
+            position: relative;
+            z-index: 1
+        }
+
+        .hero h6 {
+            font-size: 20px;
+            letter-spacing: 3px;
+            margin-bottom: 10px
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 30px;
+            font-weight: bold
+        }
+
+        .hero button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: .3s
+        }
+
+        .hero button:hover {
+            background: cadetblue
+        }
+
+        .booking-form {
+            position: relative;
+            background: white;
+            max-width: 1000px;
+            margin: -100px auto 60px;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .1);
+            display: flex;
+            justify-content: center;
+            z-index: 10
+        }
+
+        .booking-form form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            align-items: flex-end;
+            width: 100%
+        }
+
+        .booking-form .form-group {
+            display: flex;
+            flex-direction: column
+        }
+
+        .booking-form label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px
+        }
+
+        .booking-form input,
+        .booking-form select {
+            width: 150px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+            font-size: 14px
+        }
+
+        .booking-form .check-btn {
+            padding: 12px 25px;
+            background: transparent;
+            color: black;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s
+        }
+
+        .booking-form .check-btn:hover {
+            background: cadetblue;
+            color: white
+        }
+
+                .sq {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 60px 10%;
+            background: #f9f9f9;
+        }
+
+        .sq .square {
+            width: 180px;
+            height: 160px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            transition: .3s;
+            cursor: pointer;
+        }
+
+        .sq .square img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .sq .square p {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .sq .square:hover {
+            color: #00bfa6;
+            transform: scale(1.05);
+        }
+
+        .about-section {
+            padding: 80px 10%
+        }
+
+        .about-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px
+        }
+
+        .about-text h5 {
+            color: #00bfa6;
+            font-size: 16px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase
+        }
+
+        .about-text h1 {
+            font-size: 45px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #222;
+            margin-bottom: 20px
+        }
+
+        .about-text p {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px
+        }
+
+        .about-text .manager {
+            font-weight: 500;
+            color: #333
+        }
+
+        .about-text .name {
+            color: #00bfa6;
+            text-decoration: none
+        }
+
+        .signature {
+            margin-top: 20px
+        }
+
+        .signature img {
+            width: 150px;
+            height: auto;
+            opacity: .7
+        }
+
+        .about-images {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+            min-width: 300px
+        }
+
+        .about-images .large {
+            flex: 1;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 12px
+        }
+
+        .about-images .img-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex: 1
+        }
+
+        .about-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: .4s
+        }
+
+        .about-images img:hover {
+            transform: scale(1.05)
+        }
+
+        .room-section {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 100px
+        }
+
+        .room-left {
+            flex: 1;
+            min-width: 400px;
+            height: 550px
+        }
+
+        .room-left img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .room-right {
+            flex: 1;
+            min-width: 400px;
+            background: #0b2230;
+            color: white;
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center
+        }
+
+        .room-right h2 {
+            font-size: 38px;
+            margin-bottom: 20px
+        }
+
+        .room-right h3 {
+            color: #00bfa6;
+            font-size: 28px;
+            margin-bottom: 10px
+        }
+
+        .room-right ul {
+            list-style: none;
+            margin-bottom: 20px
+        }
+
+        .room-right ul li {
+            margin-bottom: 10px;
+            font-size: 15px
+        }
+
+        .room-right ul li i {
+            color: #00bfa6;
+            margin-right: 8px
+        }
+
+        .room-right button {
+            padding: 12px 25px;
+            background: #00bfa6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            align-self: flex-start
+        }
+
+        .room-right button:hover {
+            background: white;
+            color: #0b2230
+        }
+
+        .room-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: #f5f5f5
+        }
+
+        .room-nav button {
+            padding: 10px 20px;
+            border: none;
+            background: #00bfa6;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px
+        }
+
+        .room-nav button:hover {
+            background: #0b2230
+        }
+
+        @media(max-width:768px) {
+            .room-section {
+                flex-direction: column
+            }
+
+            .room-left,
+            .room-right {
+                min-width: 100%
+            }
+        }
+
+#blog-section {
+    padding: 60px 20px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto; 
+}
+
+.section-subtitle {
+    font-size: 14px;
+    color: #a8a8a8;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 50px;
+    color: #333;
+}
+
+
+.blog-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+
+
+.blog-card {
+    flex: 1; 
+    min-width: 300px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); 
+    text-align: left;
+    transition: transform 0.3s;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+}
+
+.blog-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.blog-content {
+    padding: 20px 20px 30px 20px;
+}
+
+.meta-data {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #999;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.meta-data .date {
+    margin-right: 15px;
+}
+
+.meta-data .category {
+    color: #795548; 
+}
+.post-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.post-excerpt {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.read-more {
+    font-size: 24px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #333; 
+    display: inline-block;
+}
+.contact{
+    width: 90%;
+    height: 20vh;
+    background-image: url(1.jpg);
+    background-repeat: no-repeat;
+    object-fit: cover;
+    background-attachment: fixed;
+    margin: 0PX auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px;
+    color: white;
+}
+.contact h2{
+    font-size: 2.5rem;
+    margin-bottom: 2vh;
+}
+.contact p{
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+.contact button{
+    width: 25vh;
+    height: 06vh;
+    background-color: #00bfa6;
+    border: 1px solid #00bfa6;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+.contact button:hover{
+    background-color: transparent;
+}
+
+
+.logos{
+    width: 90%;
+    height: 20vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    margin: 0 auto;
+}   
+
+.roberto-footer {
+    background-color: #04293A; 
+    color: #cccccc; 
+    padding: 60px 0 20px; 
+    font-family: Arial, sans-serif; 
+}
+
+.roberto-footer a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.roberto-footer a:hover {
+    color: #00bfa6; 
+}
+
+.roberto-footer p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.footer-content {
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 20px;
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: space-between;
+}
+
+.footer-col {
+    flex-basis: 25%; 
+    padding: 0 15px;
+    margin-bottom: 30px;
+}
+
+.roberto-footer h2 { 
+    color: #ffffff;
+    font-size: 30px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.roberto-footer h3 {
+    color: #ffffff;
+    font-size: 18px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+
+.contact-info p {
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+.contact-info .address {
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+
+.blog-links a {
+    display: block;
+    margin-bottom: 5px;
+}
+.blog-links .date {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+.navigation-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.navigation-links ul li {
+    margin-bottom: 10px;
+}
+
+.newsletter form {
+    display: flex;
+    margin-top: 15px;
+}
+
+.newsletter input[type="email"] {
+    padding: 10px;
+    border: none;
+    outline: none;
+    flex-grow: 1;
+    background-color: #333;
+    color: white;
+}
+
+.newsletter button {
+    background-color: #00bfa6; 
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 20px auto 0;
+    padding: 20px 20px 0;
+    border-top: 1px solid #333; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 14px;
+}
+
+.footer-bottom p {
+    margin: 5px 0;
+}
+
+.footer-bottom .fa-heart {
+    color: red; 
+}
+
+.social-links a {
+    margin-left: 15px;
+    font-size: 18px;
+}
+
+.testi {
+  padding: 80px 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #fff;
+}
+
+.container {
+  width: 85%;
+  margin: 0 auto;
+}
+
+.testi-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+
+.testi-img img {
+  width: 400px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+
+.testi-content {
+  flex: 1;
+}
+
+.testi-subtitle {
+  color: #00bfa6;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.testi-title {
+  font-size: 2rem;
+  color: #222;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.testi-text {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+.testi-rating span {
+  color: #fbc02d;
+  font-size: 20px;
+  margin-right: 3px;
+}
+
+.testi-author {
+  margin-top: 10px;
+  color: #333;
+}
+
+.testi-author span {
+  color: #00bfa6;
+}
+
+.testi-dots {
+  margin-top: 25px;
+}
+
+.testi-dots span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: #ccc;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.testi-dots span:nth-child(2) {
+  background: #00bfa6;
+}
+
+
+@media (max-width: 768px) {
+  .testi-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .testi-img img {
+    width: 300px;
+    height: 300px;
+  }
+}
+.blog-links a {
+    display: block;
+    margin-bottom: 5px;
+}
+.blog-links .date {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+
+
+    </style>
+</head>
+
+<body>
+ 
+
+    <div id="main2">
+        <div class="right"><i class="fa-solid fa-phone"></i><b>+00 1234 567</b><i
+                class="fa-solid fa-message"></i><b>emailsample@email.com</b></div>
+        <div class="left">
+            <div class="icon"><i class="fa-brands fa-facebook-f"></i></div>
+            <div class="icon"><i class="fa-brands fa-twitter"></i></div>
+            <div class="icon"><i class="fa-brands fa-instagram"></i></div>
+            <div class="icon"><i class="fa-solid fa-globe"></i></div>
+        </div>
+    </div>
+
+    <div id="main">
+        <div class="logo2"><img src="logo.png.webp" alt=""></div>
+        <div class="hd2">
+            <ul>
+                <li>HOME</li>
+                <li>SERVICES</li>
+                <li>ABOUT</li>
+                <li>CONTACT</li>
+                <li>PAGES</li>
+                <li>BLOG</li>
+            </ul>
+        </div>
+        <div class="btn2"><button>BOOK NOW</button></div>
+    </div>
+
+    <div class="hero">
+        <h6>HOTEL & RESORTS</h6>
+        <h1>WELCOME TO ROBERTO</h1><button>DISCOVER</button>
+    </div>
+
+    <div class="booking-form">
+        <form>
+            <div class="form-group"><label>Check In</label><input type="date"></div>
+            <div class="form-group"><label>Check Out</label><input type="date"></div>
+            <div class="form-group"><label>Room</label><select>
+                    <option>01</option>
+                    <option>02</option>
+                    <option>03</option>
+                </select></div>
+            <div class="form-group"><label>Adult</label><select>
+                    <option>01</option>
+                    <option>02</option>
+                    <option>03</option>
+                </select></div>
+            <div class="form-group"><label>Children</label><select>
+                    <option>00</option>
+                    <option>01</option>
+                    <option>02</option>
+                </select></div>
+            <button type="submit" class="check-btn">Check Availability</button>
+        </form>
+    </div>
+
+    <div class="sq">
+        <div class="square">
+            <img src="icon-1.png.webp" alt="icon">
+            <p>Transportation</p>
+        </div>
+        <div class="square">
+            <img src="icon-2.png.webp" alt="icon">
+            <p>Room Service</p>
+        </div>
+        <div class="square">
+            <img src="icon-3.png.webp" alt="icon">
+            <p>Spa Relaxation</p>
+        </div>
+        <div class="square">
+            <img src="icon-4.png.webp" alt="icon">
+            <p>Restaurant</p>
+        </div>
+
+    </div>
+ <section class="room-section">
+    <div class="room-left"><img src="17.jpg" alt=""></div>
+    <div class="room-right">
+      <h2>Best King Room</h2>
+      <h3>125$ / Day</h3>
+      <ul>
+        <li><i class="fa-solid fa-check"></i>Size: 30 ft</li>
+        <li><i class="fa-solid fa-check"></i>Capacity: Max person 5</li>
+        <li><i class="fa-solid fa-check"></i>Bed: King Beds</li>
+        <li><i class="fa-solid fa-check"></i>Services: Wifi, Television, Bathroom</li>
+      </ul>
+      <button>View Details</button>
+    </div>
+  </section>
+  <div class="room-nav">
+    <button>Previous</button>
+    <button>Next</button>
+  </div>
+  <section class="testi">
+  <div class="container">
+    <div class="testi-wrapper">
+      <div class="testi-img">
+        <img src="10.jpg.webp" alt="Testimonial Image">
+      </div>
+      <div class="testi-content">
+        <p class="testi-subtitle">TESTIMONIALS</p>
+        <h2 class="testi-title">Our Guests Love Us</h2>
+        <p class="testi-text">
+          “Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+          Dolor, ex quos. Alias a rem maiores, possimus dicta sit
+          distinctio quis iusto!”
+        </p>
+        <div class="testi-rating">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="testi-author">
+          <strong>Downey Sarah</strong> – <span>CEO Deorecreative</span>
+        </p>
+        <div class="testi-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="blog-section">
+        <p class="section-subtitle">OUR BLOG</p>
+        <h2 class="section-title">Latest News & Event</h2>
+
+        <div class="blog-container">
+            <div class="blog-card">
+                <div class="blog-image">
+                    <img src="https://preview.colorlib.com/theme/roberto/img/bg-img/2.jpg" alt="Dining Room">
+                </div>
+                <div class="blog-content">
+                    <div class="meta-data">
+                        <span class="date">JAN 02, 2019</span>
+                        <span class="category">EVENT</span>
+                    </div>
+                    <h3 class="post-title">Learn How To Motivate Yourself</h3>
+                    <p class="post-excerpt">How many free autoresponders have you tried? And how many emails did you get through using them?</p>
+                    <a href="#" class="read-more">→</a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image">
+                    <img src="https://preview.colorlib.com/theme/roberto/img/bg-img/3.jpg" alt="Hotel Sign">
+                </div>
+                <div class="blog-content">
+                    <div class="meta-data">
+                        <span class="date">JAN 02, 2019</span>
+                        <span class="category">EVENT</span>
+                    </div>
+                    <h3 class="post-title">What If Let You Run The Hubble</h3>
+                    <p class="post-excerpt">My point here is that if you have no clue for the answers above you probably are not operating a followup.</p>
+                    <a href="#" class="read-more">→</a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image">
+                    <img src="https://preview.colorlib.com/theme/roberto/img/bg-img/4.jpg" alt="Person on Bed">
+                </div>
+                <div class="blog-content">
+                    <div class="meta-data">
+                        <span class="date">JAN 02, 2019</span>
+                        <span class="category">EVENT</span>
+                    </div>
+                    <h3 class="post-title">Six Pack Abs The Big Picture</h3>
+                    <p class="post-excerpt">Some good steps to take to ensure you are getting what you need out of a autoresponder include...</p>
+                    <a href="#" class="read-more">→</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="contact">
+        <div class="left">
+            <h2>Contact Us Now!</h2>
+            <p>Contact (+12) 345-678-9999 to book directly or for advice</p>
+        </div>
+        <div class="right">
+            <button>Contact Now</button>
+        </div>
+    </div>
+      <div class="logos">
+            <img src="p1.png.webp" alt="abcd">
+            <img src="p2.png.webp" alt="abcd">
+            <img src="p3.png.webp" alt="abcd">
+            <img src="p4.png.webp" alt="abcd">
+            <img src="p5.png.webp" alt="abcd">
+
+        </div>
+
+
+  
+   <footer class="roberto-footer">
+        <div class="footer-content">
+            <div class="footer-col contact-info">
+               <img src="" alt="">
+                <p>+12 345-678-9999</p>
+                <p>info.colorlib@gmail.com</p>
+                <p class="address">856 Cardia Extension Apt. 356, Lake Deangeloburgh, South Africa</p>
+            </div>
+
+            <div class="footer-col blog-links">
+                <h3>Our Blog</h3>
+                <a href="#">Freelance Design Tricks How</a>
+                <p class="date">Jan 02, 2019</p>
+                <a href="#">Free Advertising For Your Online</a>
+                <p class="date">Jan 02, 2019</p>
+            </div>
+
+            <div class="footer-col navigation-links">
+                <h3>Links</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Room</a></li>
+                    <li><a href="#">Career</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col newsletter">
+                <h3>Subscribe Newsletter</h3>
+                <p>Subscribe our newsletter ger got notification about new updates.</p>
+                <form action="#">
+                    <input type="email" placeholder="Enter your email..">
+                    <button type="submit">GO</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>Copyright ©2025 All rights reserved | This template is made with <i class="fa-solid fa-heart"></i> by Colorlib</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
